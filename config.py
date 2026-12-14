@@ -1,8 +1,19 @@
 # config.py
-import os
+import os, sys
 from dotenv import load_dotenv
 
-load_dotenv()  # читает .env из текущей папки
+def _base_dir() -> str:
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+def _meipass_dir() -> str:
+    return getattr(sys, "_MEIPASS", _base_dir())
+
+# сначала ищем рядом с exe / main.py, потом в _MEIPASS
+load_dotenv(os.path.join(_base_dir(), ".env"))
+if not os.getenv("BOT_TOKEN"):
+    load_dotenv(os.path.join(_meipass_dir(), ".env"))
 
 def _int(name: str, default: int = 0) -> int:
     try:
