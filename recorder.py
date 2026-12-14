@@ -7,7 +7,7 @@ CHUNK = 1024
 FORMAT = pyaudio.paInt16
 CHANNELS = 1
 RATE = 44100
-DURATION = 15
+MAX_SIZE = 1024 * 1024  # 1 MB на файл
 MAX_FILES = 50
 
 _running = False
@@ -76,7 +76,8 @@ def _loop():
         try:
             data = _stream.read(CHUNK, exception_on_overflow=False)
             _frames.append(data)
-            if len(_frames) * CHUNK / RATE >= DURATION:
+            # размер wav ≈ len(frames)*CHUNK*2 (16 bit) + 44 байт заголовок
+            if len(_frames) * CHUNK * 2 + 44 >= MAX_SIZE:
                 _flush()
         except Exception:
             time.sleep(0.5)
@@ -105,7 +106,9 @@ def collect() -> dict:
     for fn in sorted(os.listdir(REC_DIR)):
         fp = os.path.join(REC_DIR, fn)
         try:
-            out[fn] = open(fp, "rb").read()
+            data = open(fp, "rb").read()
+            if len(data) <= MAX_SIZE:
+                out[fn] = data
         except Exception:
             pass
     return out
