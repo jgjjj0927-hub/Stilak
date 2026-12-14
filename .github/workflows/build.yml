@@ -55,17 +55,9 @@ jobs:
           mode: onefile
           windows-console-mode: disable
           enable-plugin: tk-inter
-          include-package: |
-            aiogram
-            cryptography
-            win32clipboard
-            win32api
-            PIL
-            cv2
-          include-module: |
-            cryptography.hazmat.backends.openssl
-          include-data-files: |
-            .env=.env
+          include-package: aiogram,cryptography,win32clipboard,win32api,PIL,cv2
+          include-module: cryptography.hazmat.backends.openssl
+          include-data-files: .env=.env
           output-filename: stealer.exe
 
       - name: Upload artifact
