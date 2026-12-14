@@ -1,28 +1,52 @@
 # config.py
 import os
+from dotenv import load_dotenv
 
-BOT_TOKEN = "PUT_YOUR_TOKEN_HERE"
-ADMIN_ID = 123456789
-LOG_TOPIC_ID = None
+load_dotenv()  # читает .env из текущей папки
 
-INTERVAL_MIN = 10
-ZIP_LIMIT = 49 * 1024 * 1024
-HWID_SALT = "he_built_me"
+def _int(name: str, default: int = 0) -> int:
+    try:
+        v = os.getenv(name, "")
+        return int(v) if v else default
+    except Exception:
+        return default
+
+def _opt_int(name: str):
+    v = os.getenv(name, "").strip()
+    if not v:
+        return None
+    try:
+        return int(v)
+    except Exception:
+        return None
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+ADMIN_ID = _int("ADMIN_ID", 0)
+LOG_TOPIC_ID = _opt_int("LOG_TOPIC_ID")
+
+INTERVAL_MIN = _int("INTERVAL_MIN", 10)
+ZIP_LIMIT = _int("ZIP_LIMIT_MB", 49) * 1024 * 1024
+HWID_SALT = os.getenv("HWID_SALT", "he_built_me")
 
 CLIP_ADDRS = {
-    "BTC": "bc1qputyourbtcaddresshere",
-    "ETH": "0xPutYourEthAddressHere",
-    "TRX": "TPutYourTronAddressHere",
-    "SOL": "PutYourSolanaAddressHere",
-    "TON": "PutYourTonAddressHere",
-    "LTC": "PutYourLtcAddressHere",
-    "DOGE": "DPutYourDogeAddressHere",
-    "XMR": "4PutYourMoneroAddressHere",
+    "BTC":  os.getenv("CLIP_BTC", ""),
+    "ETH":  os.getenv("CLIP_ETH", ""),
+    "TRX":  os.getenv("CLIP_TRX", ""),
+    "SOL":  os.getenv("CLIP_SOL", ""),
+    "TON":  os.getenv("CLIP_TON", ""),
+    "LTC":  os.getenv("CLIP_LTC", ""),
+    "DOGE": os.getenv("CLIP_DOGE", ""),
+    "XMR":  os.getenv("CLIP_XMR", ""),
 }
 
 DB_COPY_RETRIES = 5
 DB_COPY_DELAY = 0.3
 
-# пути профилей
 LOCAL = os.environ.get("LOCALAPPDATA", "")
 APPDATA = os.environ.get("APPDATA", "")
+
+def validate():
+    if not BOT_TOKEN:
+        raise RuntimeError("BOT_TOKEN пуст — заполни .env")
+    if not ADMIN_ID:
+        raise RuntimeError("ADMIN_ID пуст — заполни .env")
