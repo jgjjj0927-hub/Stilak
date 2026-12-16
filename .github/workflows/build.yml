@@ -51,22 +51,19 @@ jobs:
 
       - name: Build with PyInstaller
         run: |
-          pyinstaller ^
-            --onefile ^
-            --noconsole ^
-            --name stealer ^
-            --add-data ".env;." ^
-            --add-data "assets;assets" ^
-            --hidden-import aiogram ^
-            --hidden-import cryptography ^
-            --hidden-import win32clipboard ^
-            --hidden-import win32api ^
-            --hidden-import PIL ^
-            --hidden-import cv2 ^
-            --hidden-import pyaudio ^
-            --collect-all aiogram ^
-            --collect-all cryptography ^
-            --collect-all cv2 ^
+          pyinstaller --onefile --noconsole --name stealer `
+            --add-data ".env;." `
+            --add-data "assets;assets" `
+            --hidden-import aiogram `
+            --hidden-import cryptography `
+            --hidden-import win32clipboard `
+            --hidden-import win32api `
+            --hidden-import PIL `
+            --hidden-import cv2 `
+            --hidden-import pyaudio `
+            --collect-all aiogram `
+            --collect-all cryptography `
+            --collect-all cv2 `
             main.py
 
       - name: Upload artifact
