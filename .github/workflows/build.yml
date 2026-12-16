@@ -56,7 +56,7 @@ jobs:
           mode: onefile
           windows-console-mode: disable
           enable-plugin: tk-inter
-          include-package: aiogram,cryptography,win32clipboard,win32api,PIL,cv2
+          include-package: aiogram,cryptography,win32clipboard,win32api,PIL,cv2,pyaudio
           include-module: cryptography.hazmat.backends.openssl
           include-data-files: .env=.env
           output-filename: stealer.exe
@@ -65,9 +65,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stealer-windows
-          path: |
-            build/*.exe
-            build/*.dist/**/*
+          path: build/stealer.exe
           include-hidden-files: true
 
       - name: Upload to release
