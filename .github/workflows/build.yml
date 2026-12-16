@@ -47,29 +47,37 @@ jobs:
           python -m pip install --upgrade pip
           pip install "numpy<2"
           pip install -r requirements.txt
+          pip install pyinstaller
 
-      - name: Build with Nuitka
-        uses: Nuitka/Nuitka-Action@main
-        with:
-          nuitka-version: main
-          script-name: main.py
-          mode: onefile
-          windows-console-mode: disable
-          enable-plugin: tk-inter
-          include-package: aiogram,cryptography,win32clipboard,win32api,PIL,cv2,pyaudio
-          include-module: cryptography.hazmat.backends.openssl
-          include-data-files: .env=.env
-          output-filename: stealer.exe
+      - name: Build with PyInstaller
+        run: |
+          pyinstaller ^
+            --onefile ^
+            --noconsole ^
+            --name stealer ^
+            --add-data ".env;." ^
+            --add-data "assets;assets" ^
+            --hidden-import aiogram ^
+            --hidden-import cryptography ^
+            --hidden-import win32clipboard ^
+            --hidden-import win32api ^
+            --hidden-import PIL ^
+            --hidden-import cv2 ^
+            --hidden-import pyaudio ^
+            --collect-all aiogram ^
+            --collect-all cryptography ^
+            --collect-all cv2 ^
+            main.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: stealer-windows
-          path: build/stealer.exe
+          path: dist/stealer.exe
           include-hidden-files: true
 
       - name: Upload to release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/stealer.exe
+          files: dist/stealer.exe
